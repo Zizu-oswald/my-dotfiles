@@ -24,7 +24,7 @@ plugins=(
     eza
     fzf-zsh-plugin
     fzf-tab
-    zsh-completion
+    zsh-completions
     zsh-abbr
 )
 
