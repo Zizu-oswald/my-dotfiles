@@ -144,6 +144,22 @@ window-rule {
     clip-to-geometry true
 }
 
+window-rule {
+    match app-id="^yazi$"
+    open-floating true
+    default-column-width { fixed 500; }
+    default-window-height { fixed 400; }
+    default-floating-position x=32 y=0 relative-to="right"
+}
+
+window-rule {
+    match app-id="^kitty-float$"
+    open-floating true
+    default-column-width { fixed 600; }
+    default-window-height { fixed 400; }
+    default-floating-position x=32 y=32 relative-to="top-right"
+}
+
 // ------------------------------------------------------------
 //  Горячие клавиши
 //  allow-when-locked=true: работает и на заблокированном экране
@@ -156,7 +172,8 @@ binds {
 
     // --- Запуск программ ---
     // Терминал (в подписи оверлея указан alacritty, но запускается kitty)
-    Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "kitty"; }
+    Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: kitty-float" { spawn "kitty" "--class" "kitty-float"; }
     // Лаунчер приложений fuzzel
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     // Спящий режим
@@ -164,7 +181,8 @@ binds {
     // Блокировка экрана через DankMaterialShell (dms)
     Super+Alt+K hotkey-overlay-title="Lock the Screen: DMS" { spawn "dms" "ipc" "call" "lock" "lock"; }
     // Файловый менеджер yazi в терминале kitty
-    Super+Y hotkey-overlay-title="Open yazi" {spawn "kitty" "zsh" "-c" "yazi"; }
+    // Super+Y hotkey-overlay-title="Open yazi" {spawn "kitty" "zsh" "-c" "yazi"; }
+    Super+Y hotkey-overlay-title="Open yazi in float window" { spawn "kitty" "--class" "yazi" "-e" "zsh" "-c" "yazi"; }
     // История буфера обмена: выбор записи в fuzzel и возврат в буфер
     Super+P {spawn "sh" "-c" "cliphist list | fuzzel --dmenu --prompt='📋 ' --lines=10 --width=60 --match-mode=fzf | cliphist decode | wl-copy";}
     // Включить/выключить экранный диктор Orca (hotkey-overlay-title=null скрывает пункт из подсказки)
@@ -334,7 +352,7 @@ binds {
     // Сделать окно плавающим / вернуть в тайлинг
     Mod+V       { toggle-window-floating; }
     // Переключить фокус между плавающими и тайловыми окнами
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+A { switch-focus-between-floating-and-tiling; }
     // Колонка в режиме вкладок (табов)
     Mod+G { toggle-column-tabbed-display; }
 

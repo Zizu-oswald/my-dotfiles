@@ -2,3 +2,39 @@
 sort_by = "mtime"
 sort_reverse = true
 # linemode = "size"
+
+
+[opener]
+zen = [
+    { run = 'zen-browser %s', orphan = true, desc = "Zen" },
+]
+helium = [
+    { run = 'helium-browser %s', orphan = true, desc = "Helium" },
+]
+inkscape = [
+    { run = 'inkscape %s', orphan = true, desc = "Inkscape" },
+]
+okular = [
+    { run = 'okular %s', orphan = true, desc = "Okular" },
+]
+nvim = [
+    { run = 'nvim %s', block = true, desc = "Neovim" },
+]
+gimp = [
+    { run = 'gimp %s', orphan = true, desc = "GIMP" },
+]
+gwenview = [
+    { run = 'gwenview %s', orphan = true, desc = "Gwenview" },
+]
+pinta = [
+    { run = 'pinta %s', orphan = true, desc = "Pinta" },
+]
+
+[open]
+prepend_rules = [
+    { url = "*.svg", use = ["zen", "helium", "inkscape"] },
+    { url = "*.pdf", use = ["okular", "zen", "helium"] },
+    { url = "*.html", use = ["nvim", "zen", "helium"] },
+    { url = "*.{png,jpg,jpeg,jfif,webp,bmp,gif,tif,tiff,ico,avif,heic,heif,tga,ppm,pgm,pbm}", use = ["gwenview", "gimp", "pinta"] },
+    { url = "*/", use = ["nvim", "okular"] },
+]

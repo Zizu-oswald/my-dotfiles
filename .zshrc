@@ -17,19 +17,19 @@ export EDITOR="nvim"
 ZSH_THEME="powerlevel10k/powerlevel10k"
 
 plugins=(
-    git 
-    zsh-autosuggestions 
-    zsh-bat 
-    you-should-use 
-    eza 
-    fzf-zsh-plugin 
-    fzf-tab 
-    zsh-completions
-    zsh-abbr 
+    git
+    zsh-autosuggestions
+    zsh-bat
+    you-should-use
+    eza
+    fzf-zsh-plugin
+    fzf-tab
+    zsh-completion
+    zsh-abbr
 )
 
 # ======================================================
-# 3. ЗАГРУЗКА OH-MY-ZSH (ОДИН РАЗ!)
+# 3. ЗАГРУЗКА OH-MY-ZSH
 # ======================================================
 source $ZSH/oh-my-zsh.sh
 
@@ -74,15 +74,22 @@ ZSH_HIGHLIGHT_STYLES[comment]='fg=black,bold'
 # 5. FZF и ZOXIDE
 # ======================================================
 # Используем fd вместо find, если установлен
-if command -v fdfind >/dev/null 2>&1; then
-  export FZF_ALT_C_COMMAND='fdfind --type d --hidden --follow --exclude .git --exclude node_modules'
+if command -v fd >/dev/null 2>&1; then
+  export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git --exclude node_modules'
+elif command -v fdfind >/dev/null 2>&1; then
+  export FZF_ALT_C_COMMAND='fdfind --type d --hidden --exclude .git --exclude node_modules'
 else
   export FZF_ALT_C_COMMAND='find . -type d -not -path "*/.git*" -not -path "*/node_modules*"'
 fi
 
-# if command -v fd >/dev/null; then
-#     export FZF_CTRL_T_COMMAND='fd --type f --hidden --follow --exclude .git'
-# fi
+# Штатный Ctrl+T: поиск файлов из текущей папки.
+if command -v fd >/dev/null 2>&1; then
+    export FZF_CTRL_T_COMMAND='fd --type f --hidden --exclude .git --exclude node_modules --exclude .cache . .'
+elif command -v fdfind >/dev/null 2>&1; then
+    export FZF_CTRL_T_COMMAND='fdfind --type f --hidden  --exclude .git --exclude node_modules --exclude .cache . .'
+else
+    export FZF_CTRL_T_COMMAND='find . -maxdepth 4 -type d \( -name .git -o -name node_modules -o -name .cache \) -prune -o -type f -print 2>/dev/null'
+fi
 
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
@@ -97,6 +104,7 @@ alias fff='fastfetch --config neofetch'
 alias la='exa -lah --no-user'
 alias ll='exa -lh --no-user'
 alias vi='nvim'
+alias gh='cd'
 
 alias charge-80='sudo tlp setcharge 0 80'
 alias charge-100='sudo tlp fullcharge'
@@ -111,16 +119,24 @@ function y() {
 	fi
 	rm -f "$tmp"
 }
+
 # ======================================================
 # 7. КЛАВИШИ
 # ======================================================
-bindkey '^G' fzf-cd-widget
+bindkey '^F' fzf-cd-widget
 bindkey -s '^y' 'y\n'
+
+_fzf_pick_directory() {
+    local FZF_CTRL_T_COMMAND="$FZF_ALT_C_COMMAND"
+    zle fzf-file-widget
+}
+zle -N _fzf_pick_directory
+
+bindkey -M emacs '^G' _fzf_pick_directory
+bindkey -M viins '^G' _fzf_pick_directory
 
 # ======================================================
 # 8. POWERLEVEL10K КОНФИГУРАЦИЯ
 # ======================================================
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
-# zsh-defer fastfetch
-# (sleep 3 && fastfetch &)
