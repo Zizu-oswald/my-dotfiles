@@ -70,7 +70,8 @@ layout {
         width 1
         // Цвет рамки неактивных окон
         inactive-color "#505050"
-        active-color "#6c7c2d"
+        // active-color "#6c7c2d" // болотно зеленый
+        active-color "#75882a"
     	// Градиент активной рамки: от зелёного к бирюзовому, угол 180°
     	// active-gradient from="#7bb377" to="#6fb0a4" angle=180 in="oklch"
     }
@@ -78,7 +79,7 @@ layout {
     // пока рамка не будет включена
     border {
         off
-        width 3
+        width 2
         active-color "#ffc87f"
         inactive-color "#505050"
         // Цвет рамки окна, запросившего внимание
@@ -113,7 +114,8 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // Анимации: используются значения по умолчанию
 animations {
-    slowdown 0.7
+    // off
+    slowdown 0.5
 }
 
 // ------------------------------------------------------------
@@ -155,9 +157,17 @@ window-rule {
 window-rule {
     match app-id="^kitty-float$"
     open-floating true
-    default-column-width { fixed 600; }
-    default-window-height { fixed 400; }
-    default-floating-position x=32 y=32 relative-to="top-right"
+    default-column-width { fixed 800; }
+    default-window-height { fixed 300; }
+    default-floating-position x=0 y=5 relative-to="top"
+}
+
+window-rule {
+    match app-id="^settings$"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 500; }
+    default-floating-position x=0 y=5 relative-to="top"
 }
 
 // ------------------------------------------------------------
@@ -176,6 +186,12 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: kitty-float" { spawn "kitty" "--class" "kitty-float"; }
     // Лаунчер приложений fuzzel
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    // Вызов менеджера блютуз устрройств
+    Mod+N repeat=false hotkey-overlay-title="Bluetui" { spawn "kitty" "--class" "settings" "bluetui"; }
+    // Вызов менеджера интернет подключений 
+    Mod+Shift+N repeat=false hotkey-overlay-title="nmtui" { spawn "kitty" "--class" "settings" "nmtui"; }
+    // Вызов микшера
+    Mod+M repeat=false hotkey-overlay-title="Wiremix" { spawn "kitty" "--class" "settings" "wiremix"; }
     // Спящий режим
     Super+Alt+L hotkey-overlay-title="Sleep mode" { spawn "systemctl" "suspend"; }
     // Блокировка экрана через DankMaterialShell (dms)
@@ -228,11 +244,11 @@ binds {
     Mod+Ctrl+L     { move-column-right; }
 
     // Фокус вниз/вверх: сначала по окнам в колонке, затем по рабочим столам
-    Mod+J     { focus-window-or-workspace-down; }
-    Mod+K     { focus-window-or-workspace-up; }
+    Mod+I     { focus-window-down; }
+    Mod+U     { focus-window-up; }
     // Перенос окна вниз/вверх: по колонке, а на краю на соседний рабочий стол
-    Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
-    Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
+    Mod+Ctrl+I     { move-window-down; }
+    Mod+Ctrl+U     { move-window-up; }
 
     // Фокус на первую/последнюю колонку
     Mod+Home { focus-column-first; }
@@ -248,8 +264,8 @@ binds {
     Mod+Shift+Up    { focus-monitor-up; }
     Mod+Shift+Right { focus-monitor-right; }
     Mod+Shift+H     { focus-monitor-left; }
-    Mod+Shift+J     { focus-monitor-down; }
-    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+Ctrl+I     { focus-monitor-down; }
+    Mod+Shift+Ctrl+U     { focus-monitor-up; }
     Mod+Shift+L     { focus-monitor-right; }
     // Перенос колонки на соседний монитор
     Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
@@ -265,18 +281,18 @@ binds {
     // Переключение на рабочий стол выше/ниже
     Mod+Page_Down      { focus-workspace-down; }
     Mod+Page_Up        { focus-workspace-up; }
-    Mod+U              { focus-workspace-up; }
-    Mod+I              { focus-workspace-down; }
+    Mod+K              { focus-workspace-up; }
+    Mod+J              { focus-workspace-down; }
     // Перенос колонки на рабочий стол выше/ниже
     Mod+Shift+Page_Down { move-column-to-workspace-down; }
     Mod+Shift+Page_Up   { move-column-to-workspace-up; }
-    Mod+Shift+I         { move-column-to-workspace-down; }
-    Mod+Shift+U         { move-column-to-workspace-up; }
+    Mod+Ctrl+J         { move-column-to-workspace-down; }
+    Mod+Ctrl+K         { move-column-to-workspace-up; }
     // Переместить сам рабочий стол выше/ниже
     Mod+Ctrl+Page_Down { move-workspace-down; }
     Mod+Ctrl+Page_Up   { move-workspace-up; }
-    Mod+Ctrl+U         { move-workspace-up; }
-    Mod+Ctrl+I         { move-workspace-down; }
+    Mod+Shift+K         { move-workspace-up; }
+    Mod+Shift+J         { move-workspace-down; }
 
     // --- Колесо мыши и горизонтальная прокрутка ---
     // Mod+колесо: переключение рабочих столов (cooldown-ms не даёт пролистать слишком быстро)
@@ -352,7 +368,7 @@ binds {
     // Сделать окно плавающим / вернуть в тайлинг
     Mod+V       { toggle-window-floating; }
     // Переключить фокус между плавающими и тайловыми окнами
-    Mod+A { switch-focus-between-floating-and-tiling; }
+    Mod+S { switch-focus-between-floating-and-tiling; }
     // Колонка в режиме вкладок (табов)
     Mod+G { toggle-column-tabbed-display; }
 

@@ -101,8 +101,9 @@ alias zshconfig="nvim ~/.zshrc"
 alias niriconfig="nvim ~/.config/niri/config.kdl"
 alias ff='fastfetch'
 alias fff='fastfetch --config neofetch'
-alias la='exa -lah --no-user'
-alias ll='exa -lh --no-user'
+alias la='exa -la --no-user'
+alias ls='exa -l --no-user'
+alias l='exa'
 alias vi='nvim'
 alias gh='cd'
 
